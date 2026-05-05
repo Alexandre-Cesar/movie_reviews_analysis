@@ -30,7 +30,7 @@ movie_reviews_analysis/
 
 ## 🏗️ Arquitetura do Pipeline
 
-![Pipeline de dados](pipeline_diagram.svg)
+![Pipeline de dados](docs/pipeline_diagram.svg)
 
 > 💡 **Referência SQL:** O arquivo `movies_reviews_query.dbquery.ipynb` demonstra como reproduzir a mesma lógica do pipeline usando SQL no **Databricks SQL Warehouse**, caso prefira essa abordagem.
 
@@ -76,6 +76,16 @@ Ao final do pipeline, o painel analítico apresenta:
 - Filmes com melhor e pior avaliação geral
 - Tendências de sentimento ao longo do tempo
 - Palavras e temas mais recorrentes nos comentários
+
+---
+
+## ⚙️ Atualização Contínua — Databricks Job
+
+O pipeline é orquestrado por um **Databricks Job** que encadeia os três notebooks em sequência, garantindo que os dados sejam sempre atualizados de forma automatizada.
+
+![Databricks Job](docs/job_diagram.svg)
+
+Cada tarefa roda em modo **Serverless**, sem necessidade de gerenciar clusters manualmente. O job pode ser agendado por horário ou acionado via trigger conforme a necessidade.
 
 ---
 
